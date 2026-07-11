@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ===================== PREMIUM TYPOGRAPHY & DESIGN SYSTEM ===================== */
+@theme {
+  --font-title: "DM Serif Display", Georgia, serif;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Theme color mappings for Tailwind classes */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-text: var(--primary-text);
+  --color-bg-base: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card-bg);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--foreground-muted);
+  --color-border-custom: var(--card-border);
+}
+
+:root {
+  /* Light Theme - Calm, organic, Apple Health & Notion inspired */
+  --background: #F8FBF8;
+  --background-subtle: #EDF7EF;
+  --foreground: #1E293B;
+  --foreground-muted: #64748B;
+  --surface: #FFFFFF;
+
+  --card-bg: #F3F8F3;
+  --card-border: rgba(0, 0, 0, 0.04);
+
+  --primary: #00ED64;
+  /* MongoDB Green */
+  --primary-light: #7EE787;
+  /* Accent Green */
+  --primary-fg: #0B141A;
+  /* Dark text for contrast */
+  --primary-text: #008f3a;
+  /* High contrast green text for light bg */
+
+  --gradient-start: #F8FBF8;
+  --gradient-mid: #EDF7EF;
+  --gradient-end: #E6F5EA;
+
+  --button-gradient: linear-gradient(135deg, #00ED64, #25D366);
+  --button-gradient-hover: linear-gradient(135deg, #12F77A, #3CE77C);
+  --button-shadow: 0 10px 24px rgba(37, 211, 102, 0.20);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 0, 0, 0.01), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --input-shadow: inset 2px 2.5px 5px rgba(0, 0, 0, 0.03), inset -2px -2.5px 5px rgba(255, 255, 255, 0.9);
+}
+
+.dark {
+  /* Dark Theme - Warm, deep, WhatsApp and Spotify inspired */
+  --background: #0B141A;
+  --background-subtle: #111B21;
+  --foreground: #F8FAFC;
+  --foreground-muted: #94A3B8;
+  --surface: #111B21;
+
+  --card-bg: #1E2A30;
+  --card-border: rgba(255, 255, 255, 0.06);
+
+  --primary: #25D366;
+  /* WhatsApp Green */
+  --primary-light: #7EE787;
+  /* Accent Green */
+  --primary-fg: #0B141A;
+  --primary-text:      #25D366;
+
+  --gradient-start: #08120F;
+  --gradient-mid: #0B141A;
+  --gradient-end: #111B21;
+
+  --button-gradient: linear-gradient(135deg, #25D366, #1DB954);
+  --button-gradient-hover: linear-gradient(135deg, #32E574, #20D060);
+  --button-shadow: 0 10px 24px rgba(37, 211, 102, 0.15);
+  --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --input-shadow: inset 2px 2.5px 5px rgba(0, 0, 0, 0.3), inset -2px -2.5px 5px rgba(255, 255, 255, 0.02);
+}
+
+/* ===================== BASE RESET ===================== */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    position: relative;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Premium Background Gradient + Organic Noise Texture */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(circle at 50% 0%, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* ===================== SCROLLBAR ===================== */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--foreground-muted);
+  }
+}
+
+/* ===================== CUSTOM COMPONENTS ===================== */
+@layer components {
+
+  /* Premium Apple Widget Card Style */
+  .echo-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 24px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+
+  /* Tactile Inset Well (inputs, stat boxes, panels) */
+  .echo-inset {
+    background-color: var(--background-subtle);
+    box-shadow: var(--input-shadow);
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+  }
+
+  /* Primary Gradient Button */
+  .echo-btn-primary {
+    background: var(--button-gradient);
+    box-shadow: var(--button-shadow);
+    color: var(--primary-fg);
+    border-radius: 20px;
+    font-weight: 600;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+
+  .echo-btn-primary:hover {
+    background: var(--button-gradient-hover);
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.30);
+  }
+
+  .echo-btn-primary:active {
+    transform: translateY(0.5px);
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.15);
+  }
+
+  /* Secondary Tactile Card Button */
+  .echo-btn-secondary {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    color: var(--foreground);
+    font-weight: 600;
+    border-radius: 20px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .echo-btn-secondary:hover {
+    background-color: var(--background-subtle);
+    transform: translateY(-1px);
+  }
+
+  .echo-btn-secondary:active {
+    transform: translateY(0.5px);
+    background-color: var(--card-bg);
+  }
+
+  /* Friendly Title Styling */
+  .echo-title {
+    font-family: var(--font-title);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  /* Interactive Elevating Card Style */
+  .echo-card-interactive {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .echo-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.01);
+    border-color: rgba(37, 211, 102, 0.15);
+  }
+
+  .dark .echo-card-interactive:hover {
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    border-color: rgba(37, 211, 102, 0.25);
+  }
+
+  /* Page Entry & Message Pop Keyframes & Classes */
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popInMessage {
+    from { opacity: 0; transform: scale(0.97) translateY(4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .animate-page-entry {
+    animation: fadeInPage 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-message {
+    animation: popInMessage 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
